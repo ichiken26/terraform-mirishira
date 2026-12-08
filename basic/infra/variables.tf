@@ -8,3 +8,8 @@ variable "region" {
   type        = string
   default     = "asia-northeast1"
 }
+
+variable "image" {
+  description = "Cloud Run で最初に動かすImageのURL（例: asia-northeast1-docker.pkg.dev/PROJECT/calc/api:v1）"
+  type        = string
+}

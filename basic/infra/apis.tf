@@ -3,6 +3,8 @@
 locals {
   services = [
     "artifactregistry.googleapis.com",
+    "run.googleapis.com",
+    "iam.googleapis.com",
   ]
 }
 
