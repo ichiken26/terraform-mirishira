@@ -4,25 +4,47 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
 
-  // 本番URL（workers.dev）にはAccessの門番が立つ
-  // バージョンごとに発行されるプレビュー用URLは門番の外になるので、発行しない
-  "preview_urls": false,
-
   // public/ の中身（index.html）はWorkerのコードを通らずにそのまま返される
   "assets": { "directory": "./public" },
 
-  "vars": {
-    // terraform output -raw api_url の値に置き換える
-    "API_URL": "https://calc-api-xxxxxxxxxx.asia-northeast1.run.app"
-  },
+  // --env を付け忘れて deploy したときに、門番の無いURLが公開されないようにする
+  "workers_dev": false,
+  // バージョンごとに発行されるプレビュー用URLは門番の外になるので、発行しない
+  "preview_urls": false,
 
-  "d1_databases": [
-    {
-      "binding": "DB",
-      "database_name": "calc-history",
-      // terraform output -raw d1_database_id の値に置き換える
-      "database_id": "00000000-0000-0000-0000-000000000000",
-      "migrations_dir": "migrations"
+  "env": {
+    // wrangler deploy --env dev → calc-worker-dev.<サブドメイン>.workers.dev
+    "dev": {
+      "workers_dev": true,
+      "vars": {
+        // terraform output -raw api_url（environments/dev）の値に置き換える
+        "API_URL": "https://calc-api-dev-xxxxxxxxxx.asia-northeast1.run.app"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "calc-history-dev",
+          // terraform output -raw d1_database_id（environments/dev）の値に置き換える
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ]
+    },
+
+    // wrangler deploy --env prod → calc-worker-prod.<サブドメイン>.workers.dev
+    "prod": {
+      "workers_dev": true,
+      "vars": {
+        "API_URL": "https://calc-api-prod-xxxxxxxxxx.asia-northeast1.run.app"
+      },
+      "d1_databases": [
+        {
+          "binding": "DB",
+          "database_name": "calc-history-prod",
+          "database_id": "00000000-0000-0000-0000-000000000000",
+          "migrations_dir": "migrations"
+        }
+      ]
     }
-  ]
+  }
 }

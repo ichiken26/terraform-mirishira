@@ -1,9 +1,0 @@
-project_id            = "your-project-id"
-image                 = "asia-northeast1-docker.pkg.dev/your-project-id/calc/api:v1"
-cloudflare_account_id = "your-cloudflare-account-id"
-workers_subdomain     = "your-subdomain"
-google_oauth_client_id = "xxxxxxxxxx.apps.googleusercontent.com"
-allowed_email          = "you@example.com"
-
-# シークレットはファイルに書かず、環境変数で渡す
-#   export TF_VAR_google_oauth_client_secret="..."

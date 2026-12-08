@@ -1,0 +1,6 @@
+project_id             = "your-project-id"
+cloudflare_account_id  = "your-cloudflare-account-id"
+google_oauth_client_id = "xxxxxxxxxx.apps.googleusercontent.com"
+
+# シークレットはファイルに書かず、環境変数で渡す
+#   export TF_VAR_google_oauth_client_secret="..."

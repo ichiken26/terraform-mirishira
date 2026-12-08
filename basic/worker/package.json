@@ -3,9 +3,11 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "dev": "wrangler dev",
-    "deploy": "wrangler deploy",
-    "migrate": "wrangler d1 migrations apply calc-history --remote"
+    "dev": "wrangler dev --env dev",
+    "deploy:dev": "wrangler deploy --env dev",
+    "deploy:prod": "wrangler deploy --env prod",
+    "migrate:dev": "wrangler d1 migrations apply calc-history-dev --env dev --remote",
+    "migrate:prod": "wrangler d1 migrations apply calc-history-prod --env prod --remote"
   },
   "devDependencies": {
     "wrangler": "^4.172.0"

@@ -3,7 +3,7 @@ output "image_repository" {
   value       = "${var.region}-docker.pkg.dev/${var.project_id}/${google_artifact_registry_repository.calc.repository_id}"
 }
 
-output "api_url" {
-  description = "Cloud Run が発行したURL"
-  value       = google_cloud_run_v2_service.api.uri
+output "google_idp_id" {
+  description = "dev / prod の Access から使う Google ログインのID"
+  value       = cloudflare_zero_trust_access_identity_provider.google.id
 }

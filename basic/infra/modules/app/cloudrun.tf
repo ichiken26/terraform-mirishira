@@ -1,14 +1,11 @@
 # Cloud Run 上でAPIが名乗る「身分証」
-# 何も指定しないと強い権限を持つ既定のサービスアカウントが使われるので、専用のものを作る
 resource "google_service_account" "api" {
-  account_id   = "calc-api"
-  display_name = "四則演算APIの実行用"
-
-  depends_on = [google_project_service.this]
+  account_id   = "calc-api-${var.env}"
+  display_name = "四則演算APIの実行用（${var.env}）"
 }
 
 resource "google_cloud_run_v2_service" "api" {
-  name     = "calc-api"
+  name     = "calc-api-${var.env}"
   location = var.region
 
   # true だと terraform destroy で消せない
@@ -54,8 +51,8 @@ resource "google_cloud_run_v2_service" "api" {
   depends_on = [google_secret_manager_secret_iam_member.api]
 }
 
-# allUsers に invoker を付けると、URLを知っている人なら誰でも呼べるようになる
-# ただし合言葉（X-Api-Key）が無いリクエストはAPI側で403を返すので、実際に計算できるのはWorkersだけ
+# URLを知っていれば誰でも呼べる
+# ただし合言葉が無ければAPI側で403になる
 resource "google_cloud_run_v2_service_iam_member" "public" {
   name     = google_cloud_run_v2_service.api.name
   location = google_cloud_run_v2_service.api.location
