@@ -1,4 +1,4 @@
-# terraform-mirisira
+# terraform-mirishira
 
 Qiitaで解説している「Terraformがまじでわからない人のためのTerraform入門」シリーズのサンプルリポジトリです！
 

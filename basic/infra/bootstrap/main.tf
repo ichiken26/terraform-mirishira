@@ -28,7 +28,7 @@ variable "region" {
 }
 
 variable "github_repository" {
-  description = "GitHub Actions からの認証を許可するリポジトリ（例: your-name/terraform-mirisira）"
+  description = "GitHub Actions からの認証を許可するリポジトリ（例: your-name/terraform-mirishira）"
   type        = string
 }
 
