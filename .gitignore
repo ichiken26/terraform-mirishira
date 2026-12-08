@@ -1,0 +1,18 @@
+# Terraform
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+tfplan
+crash.log
+
+# 値は人によって違う・秘密が入り得るのでコミットしない（*.example をコピーして使う）
+terraform.tfvars
+*.auto.tfvars
+
+# Python / Node
+__pycache__/
+.pytest_cache/
+.venv/
+node_modules/
+.wrangler/
