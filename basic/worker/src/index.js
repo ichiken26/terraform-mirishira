@@ -24,7 +24,11 @@ async function calc(url, env) {
   const apiUrl = new URL(`/${op}`, env.API_URL);
   apiUrl.searchParams.set("a", a);
   apiUrl.searchParams.set("b", b);
-  const res = await fetch(apiUrl);
+  // 合言葉を付けて呼ぶ
+  // 合言葉は wrangler secret put で登録した Workers Secret
+  const res = await fetch(apiUrl, {
+    headers: { "X-Api-Key": env.API_SHARED_SECRET },
+  });
 
   if (!res.ok) {
     // 0で割った等のエラーはそのまま画面に返す

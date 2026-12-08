@@ -40,3 +40,17 @@ def test_div_by_zero():
 def test_invalid_param():
     res = client.get("/add", params={"a": "abc", "b": 1})
     assert res.status_code == 422
+
+
+def test_api_key_required_when_secret_is_set(monkeypatch):
+    monkeypatch.setenv("API_SHARED_SECRET", "himitsu")
+    assert client.get("/add", params={"a": 1, "b": 2}).status_code == 403
+    res = client.get("/add", params={"a": 1, "b": 2}, headers={"X-Api-Key": "chigau"})
+    assert res.status_code == 403
+
+
+def test_api_key_ok(monkeypatch):
+    monkeypatch.setenv("API_SHARED_SECRET", "himitsu")
+    res = client.get("/add", params={"a": 1, "b": 2}, headers={"X-Api-Key": "himitsu"})
+    assert res.status_code == 200
+    assert res.json() == {"result": 3}

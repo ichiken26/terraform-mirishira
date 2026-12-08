@@ -24,6 +24,18 @@ resource "google_cloud_run_v2_service" "api" {
 
     containers {
       image = var.image
+
+      # 合言葉は Secret Manager から読み込む
+      # 値そのものはここに書かない
+      env {
+        name = "API_SHARED_SECRET"
+        value_source {
+          secret_key_ref {
+            secret  = google_secret_manager_secret.api_key.secret_id
+            version = google_secret_manager_secret_version.api_key.version
+          }
+        }
+      }
     }
   }
 
@@ -38,11 +50,12 @@ resource "google_cloud_run_v2_service" "api" {
     ]
   }
 
-  depends_on = [google_project_service.this]
+  # Secretを読む権限が付いてからでないと起動に失敗する
+  depends_on = [google_secret_manager_secret_iam_member.api]
 }
 
 # allUsers に invoker を付けると、URLを知っている人なら誰でも呼べるようになる
-# ⑥で裏口を塞ぐまでの仮の状態
+# ただし合言葉（X-Api-Key）が無いリクエストはAPI側で403を返すので、実際に計算できるのはWorkersだけ
 resource "google_cloud_run_v2_service_iam_member" "public" {
   name     = google_cloud_run_v2_service.api.name
   location = google_cloud_run_v2_service.api.location

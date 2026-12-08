@@ -4,6 +4,10 @@
   "main": "src/index.js",
   "compatibility_date": "2026-11-01",
 
+  // 本番URL（workers.dev）にはAccessの門番が立つ
+  // バージョンごとに発行されるプレビュー用URLは門番の外になるので、発行しない
+  "preview_urls": false,
+
   // public/ の中身（index.html）はWorkerのコードを通らずにそのまま返される
   "assets": { "directory": "./public" },
 
