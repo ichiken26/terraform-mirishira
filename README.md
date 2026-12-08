@@ -49,3 +49,29 @@ flowchart LR
 | `environments/prod/` | prodの環境 | GCS `basic/prod` |
 
 applyの順番は `bootstrap` → `shared` → `environments/dev` → `environments/prod`
+
+## GitHub Actions（⑧）
+
+| Workflow | いつ動く | 何をする |
+| --- | --- | --- |
+| `terraform-plan.yml` | `basic/infra/` を変えたPR | fmt・validate・plan（shared / dev / prod） |
+| `terraform-apply.yml` | `basic/infra/` の変更が main にマージされたとき | shared → dev → prod（承認後）の順に apply |
+| `app-deploy.yml` | `basic/api/` か `basic/worker/` の変更が main にマージされたとき | テスト → Image作成 → dev → prod（承認後）にデプロイ |
+
+GitHub の Settings → Secrets and variables → Actions に登録するもの:
+
+| 種類 | 名前 | 値 |
+| --- | --- | --- |
+| Variables | `GCP_PROJECT_ID` | Google CloudのプロジェクトID |
+| Variables | `GCP_WIF_PROVIDER` | bootstrap の output `workload_identity_provider` |
+| Variables | `GCP_SERVICE_ACCOUNT` | bootstrap の output `github_actions_service_account` |
+| Variables | `TF_STATE_BUCKET` | bootstrap の output `state_bucket` |
+| Variables | `INITIAL_IMAGE` | Cloud Run を最初に作るときのImage |
+| Variables | `CLOUDFLARE_ACCOUNT_ID` | CloudflareのアカウントID |
+| Variables | `WORKERS_SUBDOMAIN` | `<ここ>.workers.dev` の部分 |
+| Variables | `ALLOWED_EMAIL` | ログインを許可するメールアドレス |
+| Variables | `GOOGLE_OAUTH_CLIENT_ID` | OAuth クライアントのID |
+| Secrets | `GOOGLE_OAUTH_CLIENT_SECRET` | OAuth クライアントのシークレット |
+| Secrets | `CLOUDFLARE_API_TOKEN` | Cloudflare の API トークン |
+
+Settings → Environments で `dev` と `prod` を作り、`prod` には Required reviewers（承認者）を設定
