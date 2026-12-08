@@ -1,0 +1,13 @@
+{
+  "name": "calc-worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "wrangler dev",
+    "deploy": "wrangler deploy",
+    "migrate": "wrangler d1 migrations apply calc-history --remote"
+  },
+  "devDependencies": {
+    "wrangler": "^4.172.0"
+  }
+}

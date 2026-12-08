@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>四則演算</title>
+</head>
+<body>
+  <h1>四則演算</h1>
+
+  <form id="form">
+    <input name="a" type="number" step="any" required>
+    <select name="op">
+      <option value="add">+</option>
+      <option value="sub">-</option>
+      <option value="mul">×</option>
+      <option value="div">÷</option>
+    </select>
+    <input name="b" type="number" step="any" required>
+    <button>計算</button>
+  </form>
+
+  <p>結果: <span id="result"></span></p>
+
+  <h2>計算履歴</h2>
+  <ul id="history"></ul>
+
+  <script>
+    const marks = { add: "+", sub: "-", mul: "×", div: "÷" };
+
+    async function loadHistory() {
+      const res = await fetch("/api/history");
+      const rows = await res.json();
+      const list = document.getElementById("history");
+      list.replaceChildren(...rows.map((r) => {
+        const li = document.createElement("li");
+        li.textContent = `${r.a} ${marks[r.op]} ${r.b} = ${r.result}`;
+        return li;
+      }));
+    }
+
+    document.getElementById("form").addEventListener("submit", async (e) => {
+      e.preventDefault();
+      const params = new URLSearchParams(new FormData(e.target));
+      const res = await fetch(`/api/calc?${params}`);
+      const data = await res.json();
+      document.getElementById("result").textContent =
+        res.ok ? data.result : `エラー: ${data.detail ?? data.error}`;
+      loadHistory();
+    });
+
+    loadHistory();
+  </script>
+</body>
+</html>

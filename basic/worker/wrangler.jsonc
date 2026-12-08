@@ -1,0 +1,24 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "calc-worker",
+  "main": "src/index.js",
+  "compatibility_date": "2026-11-01",
+
+  // public/ の中身（index.html）はWorkerのコードを通らずにそのまま返される
+  "assets": { "directory": "./public" },
+
+  "vars": {
+    // terraform output -raw api_url の値に置き換える
+    "API_URL": "https://calc-api-xxxxxxxxxx.asia-northeast1.run.app"
+  },
+
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "calc-history",
+      // terraform output -raw d1_database_id の値に置き換える
+      "database_id": "00000000-0000-0000-0000-000000000000",
+      "migrations_dir": "migrations"
+    }
+  ]
+}
